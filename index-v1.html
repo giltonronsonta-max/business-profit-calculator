@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Small Business Profit Calculator</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    margin: 0;
+    padding: 20px;
+    color: #172033;
+}
+
+.container {
+    max-width: 480px;
+    margin: 30px auto;
+    background: white;
+    padding: 24px;
+    border-radius: 14px;
+    box-shadow: 0 4px 20px #0001;
+}
+
+h1 {
+    font-size: 24px;
+    text-align: center;
+}
+
+p {
+    text-align: center;
+    color: #64748b;
+}
+
+label {
+    display: block;
+    margin-top: 18px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    margin-top: 7px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 22px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.result {
+    margin-top: 22px;
+    padding: 18px;
+    background: #eff6ff;
+    border-radius: 8px;
+    display: none;
+}
+
+.result h2 {
+    margin-top: 0;
+}
+
+#profit {
+    font-size: 25px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+    <h1>Business Profit Calculator</h1>
+    <p>Calculate your business profit easily.</p>
+
+    <label for="business">Business name</label>
+    <input id="business" type="text" placeholder="Example: ABC Shop">
+
+    <label for="income">Total income (₹)</label>
+    <input id="income" type="number" min="0" step="0.01" placeholder="15000">
+
+    <label for="expenses">Total expenses (₹)</label>
+    <input id="expenses" type="number" min="0" step="0.01" placeholder="9000">
+
+    <button onclick="calculateProfit()">Calculate Profit</button>
+
+    <div class="result" id="result">
+        <h2>Business Report</h2>
+        <p id="businessName"></p>
+        <p id="incomeResult"></p>
+        <p id="expenseResult"></p>
+        <p id="profit"></p>
+        <h3 id="status"></h3>
+    </div>
+</div>
+
+<script>
+function calculateProfit() {
+    const business = document.getElementById("business").value.trim();
+    const incomeText = document.getElementById("income").value;
+    const expenseText = document.getElementById("expenses").value;
+
+    const income = Number(incomeText);
+    const expenses = Number(expenseText);
+
+    if (!business || incomeText === "" || expenseText === "" ||
+        !Number.isFinite(income) || !Number.isFinite(expenses) ||
+        income < 0 || expenses < 0) {
+        alert("Enter a business name and valid amounts.");
+        return;
+    }
+
+    const profit = income - expenses;
+    const money = value => "₹" + value.toFixed(2);
+
+    document.getElementById("businessName").textContent =
+        "Business: " + business;
+    document.getElementById("incomeResult").textContent =
+        "Income: " + money(income);
+    document.getElementById("expenseResult").textContent =
+        "Expenses: " + money(expenses);
+    document.getElementById("profit").textContent =
+        "Net Profit: " + money(profit);
+
+    document.getElementById("status").textContent =
+        profit > 0 ? "PROFIT" :
+        profit < 0 ? "LOSS" : "BREAK-EVEN";
+
+    document.getElementById("result").style.display = "block";
+}
+</script>
+</body>
+</html>
