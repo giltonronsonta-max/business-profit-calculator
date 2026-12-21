@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Small Business Profit Calculator</title>
+<title>Small Business Manager</title>
 
 <style>
 * {
@@ -12,138 +11,581 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #f1f5f9;
     margin: 0;
-    padding: 20px;
-    color: #172033;
+    padding: 16px;
+    background: #f1f5f9;
+    color: #1e293b;
+    font-family: Arial, sans-serif;
 }
 
 .container {
-    max-width: 480px;
-    margin: 30px auto;
-    background: white;
-    padding: 24px;
-    border-radius: 14px;
-    box-shadow: 0 4px 20px #0001;
+    max-width: 750px;
+    margin: 20px auto;
 }
 
-h1 {
-    font-size: 24px;
+header {
     text-align: center;
+    margin-bottom: 22px;
 }
 
-p {
-    text-align: center;
+header h1 {
+    margin-bottom: 6px;
+    font-size: 26px;
+}
+
+header p {
     color: #64748b;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.card {
+    background: white;
+    padding: 15px 10px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px #0000000a;
+    text-align: center;
+}
+
+.card small {
+    color: #64748b;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.card strong {
+    font-size: 17px;
+    overflow-wrap: anywhere;
+}
+
+.income {
+    color: #16a34a;
+}
+
+.expense {
+    color: #dc2626;
+}
+
+.profit {
+    color: #2563eb;
+}
+
+.panel {
+    background: white;
+    padding: 20px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px #0000000a;
+}
+
+h2 {
+    font-size: 19px;
+    margin-top: 0;
 }
 
 label {
     display: block;
-    margin-top: 18px;
+    margin-top: 15px;
     font-weight: bold;
+    font-size: 14px;
 }
 
-input {
+input, select {
     width: 100%;
     padding: 13px;
     margin-top: 7px;
     border: 1px solid #cbd5e1;
     border-radius: 8px;
     font-size: 16px;
+    background: white;
 }
 
 button {
     width: 100%;
-    padding: 14px;
-    margin-top: 22px;
-    background: #2563eb;
-    color: white;
+    padding: 13px;
     border: none;
     border-radius: 8px;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: bold;
+    margin-top: 15px;
+    cursor: pointer;
 }
 
-.result {
-    margin-top: 22px;
-    padding: 18px;
-    background: #eff6ff;
-    border-radius: 8px;
-    display: none;
+.primary {
+    background: #2563eb;
+    color: white;
 }
 
-.result h2 {
+.secondary {
+    background: #e2e8f0;
+    color: #1e293b;
+}
+
+.danger {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.record {
+    padding: 13px 0;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.record-info {
+    min-width: 0;
+}
+
+.record-info strong {
+    overflow-wrap: anywhere;
+}
+
+.record-info small {
+    display: block;
+    color: #64748b;
+    margin-top: 5px;
+}
+
+.record-amount {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.delete {
+    width: auto;
+    padding: 6px 10px;
+    margin: 6px 0 0;
+    font-size: 12px;
+}
+
+.empty {
+    color: #64748b;
+    text-align: center;
+    padding: 20px 0;
+}
+
+.actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.actions button {
     margin-top: 0;
 }
 
-#profit {
-    font-size: 25px;
-    font-weight: bold;
+footer {
+    text-align: center;
+    color: #64748b;
+    font-size: 12px;
+    padding: 15px;
+}
+
+@media (max-width: 450px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        text-align: left;
+    }
+
+    .card strong {
+        font-size: 20px;
+    }
 }
 </style>
 </head>
 
 <body>
+
 <div class="container">
-    <h1>Business Profit Calculator</h1>
-    <p>Calculate your business profit easily.</p>
 
-    <label for="business">Business name</label>
-    <input id="business" type="text" placeholder="Example: ABC Shop">
+<header>
+    <h1>📊 Small Business Manager</h1>
+    <p>Track your business income, expenses and profit.</p>
+</header>
 
-    <label for="income">Total income (₹)</label>
-    <input id="income" type="number" min="0" step="0.01" placeholder="15000">
+<div class="dashboard">
 
-    <label for="expenses">Total expenses (₹)</label>
-    <input id="expenses" type="number" min="0" step="0.01" placeholder="9000">
-
-    <button onclick="calculateProfit()">Calculate Profit</button>
-
-    <div class="result" id="result">
-        <h2>Business Report</h2>
-        <p id="businessName"></p>
-        <p id="incomeResult"></p>
-        <p id="expenseResult"></p>
-        <p id="profit"></p>
-        <h3 id="status"></h3>
+    <div class="card">
+        <small>Total Income</small>
+        <strong class="income" id="totalIncome">₹0.00</strong>
     </div>
+
+    <div class="card">
+        <small>Total Expenses</small>
+        <strong class="expense" id="totalExpense">₹0.00</strong>
+    </div>
+
+    <div class="card">
+        <small>Net Profit / Loss</small>
+        <strong class="profit" id="netProfit">₹0.00</strong>
+    </div>
+
+</div>
+
+<div class="panel">
+
+    <h2>➕ Add Transaction</h2>
+
+    <label for="date">Date</label>
+    <input type="date" id="date">
+
+    <label for="type">Transaction Type</label>
+    <select id="type">
+        <option value="income">Income</option>
+        <option value="expense">Expense</option>
+    </select>
+
+    <label for="description">Description</label>
+    <input type="text" id="description"
+        placeholder="Example: Product sale">
+
+    <label for="amount">Amount (₹)</label>
+    <input type="number" id="amount"
+        placeholder="Enter amount"
+        min="0.01" step="0.01">
+
+    <button class="primary" id="addButton">
+        Add Transaction
+    </button>
+
+</div>
+
+<div class="panel">
+
+    <h2>📅 Monthly Report</h2>
+
+    <label for="month">Select Month</label>
+    <input type="month" id="month">
+
+    <p id="report" aria-live="polite">
+        Select a month to view its report.
+    </p>
+
+</div>
+
+<div class="panel">
+
+    <h2>📋 Transaction History</h2>
+
+    <div id="records">
+        <p class="empty">No transactions yet.</p>
+    </div>
+
+    <div class="actions">
+        <button class="secondary" id="exportButton">
+            Export CSV
+        </button>
+
+        <button class="danger" id="clearButton">
+            Clear All
+        </button>
+    </div>
+
+</div>
+
+<footer>
+    Small Business Manager 1.0
+    <br>Records are saved in this browser.
+</footer>
+
 </div>
 
 <script>
-function calculateProfit() {
-    const business = document.getElementById("business").value.trim();
-    const incomeText = document.getElementById("income").value;
-    const expenseText = document.getElementById("expenses").value;
+const STORAGE_KEY = "smallBusinessManagerRecordsV1";
 
-    const income = Number(incomeText);
-    const expenses = Number(expenseText);
+let transactions = [];
 
-    if (!business || incomeText === "" || expenseText === "" ||
-        !Number.isFinite(income) || !Number.isFinite(expenses) ||
-        income < 0 || expenses < 0) {
-        alert("Enter a business name and valid amounts.");
+try {
+    const saved = JSON.parse(
+        localStorage.getItem(STORAGE_KEY) || "[]"
+    );
+
+    if (Array.isArray(saved)) {
+        transactions = saved.filter(item =>
+            item &&
+            typeof item.id === "string" &&
+            typeof item.description === "string" &&
+            (item.type === "income" || item.type === "expense") &&
+            Number.isFinite(item.amount) &&
+            item.amount > 0 &&
+            /^\d{4}-\d{2}-\d{2}$/.test(item.date)
+        );
+    }
+} catch (error) {
+    transactions = [];
+}
+
+const dateInput = document.getElementById("date");
+const monthInput = document.getElementById("month");
+
+function today() {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, "0");
+    const day = String(now.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+}
+
+function currentMonth() {
+    return today().slice(0, 7);
+}
+
+dateInput.value = today();
+monthInput.value = currentMonth();
+
+function money(value) {
+    return "₹" + value.toLocaleString("en-IN", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+}
+
+function save() {
+    localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(transactions)
+    );
+}
+
+function updateDashboard() {
+    let income = 0;
+    let expense = 0;
+
+    transactions.forEach(item => {
+        if (item.type === "income") {
+            income += item.amount;
+        } else {
+            expense += item.amount;
+        }
+    });
+
+    const profit = income - expense;
+
+    document.getElementById("totalIncome").textContent =
+        money(income);
+
+    document.getElementById("totalExpense").textContent =
+        money(expense);
+
+    const profitElement = document.getElementById("netProfit");
+
+    profitElement.textContent = money(profit);
+
+    profitElement.className =
+        profit > 0 ? "income" :
+        profit < 0 ? "expense" : "profit";
+}
+
+function updateReport() {
+    const selected = monthInput.value;
+
+    let income = 0;
+    let expense = 0;
+
+    transactions.forEach(item => {
+        if (item.date.slice(0, 7) === selected) {
+            if (item.type === "income") {
+                income += item.amount;
+            } else {
+                expense += item.amount;
+            }
+        }
+    });
+
+    const profit = income - expense;
+
+    document.getElementById("report").textContent =
+        "Income: " + money(income) +
+        " | Expenses: " + money(expense) +
+        " | Net: " + money(profit);
+}
+
+function showRecords() {
+    const container = document.getElementById("records");
+    container.replaceChildren();
+
+    if (transactions.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "empty";
+        empty.textContent = "No transactions yet.";
+        container.appendChild(empty);
         return;
     }
 
-    const profit = income - expenses;
-    const money = value => "₹" + value.toFixed(2);
+    const sorted = [...transactions].sort((a, b) =>
+        b.date.localeCompare(a.date) ||
+        b.id.localeCompare(a.id)
+    );
 
-    document.getElementById("businessName").textContent =
-        "Business: " + business;
-    document.getElementById("incomeResult").textContent =
-        "Income: " + money(income);
-    document.getElementById("expenseResult").textContent =
-        "Expenses: " + money(expenses);
-    document.getElementById("profit").textContent =
-        "Net Profit: " + money(profit);
+    sorted.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "record";
 
-    document.getElementById("status").textContent =
-        profit > 0 ? "PROFIT" :
-        profit < 0 ? "LOSS" : "BREAK-EVEN";
+        const info = document.createElement("div");
+        info.className = "record-info";
 
-    document.getElementById("result").style.display = "block";
+        const title = document.createElement("strong");
+        title.textContent = item.description;
+
+        const details = document.createElement("small");
+        details.textContent = item.date + " | " + item.type;
+
+        info.appendChild(title);
+        info.appendChild(details);
+
+        const amountBox = document.createElement("div");
+        amountBox.className = "record-amount";
+
+        const amount = document.createElement("strong");
+        amount.className =
+            item.type === "income" ? "income" : "expense";
+
+        amount.textContent =
+            (item.type === "income" ? "+" : "-") +
+            money(item.amount);
+
+        const remove = document.createElement("button");
+        remove.className = "danger delete";
+        remove.textContent = "Delete";
+
+        remove.addEventListener("click", () => {
+            if (!confirm("Delete this transaction?")) return;
+
+            transactions = transactions.filter(
+                transaction => transaction.id !== item.id
+            );
+
+            refresh();
+        });
+
+        amountBox.appendChild(amount);
+        amountBox.appendChild(remove);
+
+        row.appendChild(info);
+        row.appendChild(amountBox);
+
+        container.appendChild(row);
+    });
 }
+
+function refresh() {
+    save();
+    updateDashboard();
+    updateReport();
+    showRecords();
+}
+
+document.getElementById("addButton")
+.addEventListener("click", () => {
+
+    const description =
+        document.getElementById("description").value.trim();
+
+    const amount = Number(
+        document.getElementById("amount").value
+    );
+
+    const type = document.getElementById("type").value;
+    const date = dateInput.value;
+
+    if (!description || !date || !Number.isFinite(amount) ||
+        amount <= 0) {
+        alert("Enter a description, date and valid amount.");
+        return;
+    }
+
+    transactions.push({
+        id: Date.now().toString() +
+            Math.random().toString(36).slice(2),
+        description,
+        amount,
+        type,
+        date
+    });
+
+    document.getElementById("description").value = "";
+    document.getElementById("amount").value = "";
+
+    refresh();
+});
+
+monthInput.addEventListener("change", updateReport);
+
+document.getElementById("clearButton")
+.addEventListener("click", () => {
+
+    if (transactions.length === 0) {
+        alert("There are no records to clear.");
+        return;
+    }
+
+    if (!confirm("Delete ALL transactions permanently?")) {
+        return;
+    }
+
+    transactions = [];
+    refresh();
+});
+
+document.getElementById("exportButton")
+.addEventListener("click", () => {
+
+    if (transactions.length === 0) {
+        alert("No records available to export.");
+        return;
+    }
+
+    const rows = [
+        ["Date", "Description", "Type", "Amount"]
+    ];
+
+    transactions.forEach(item => {
+        rows.push([
+            item.date,
+            item.description,
+            item.type,
+            item.amount.toFixed(2)
+        ]);
+    });
+
+    const csv = rows.map(row =>
+        row.map(value =>
+            '"' + String(value).replace(/"/g, '""') + '"'
+        ).join(",")
+    ).join("\r\n");
+
+    const blob = new Blob(
+        ["\uFEFF" + csv],
+        { type: "text/csv;charset=utf-8;" }
+    );
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "business-transactions.csv";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+refresh();
 </script>
+
 </body>
 </html>
